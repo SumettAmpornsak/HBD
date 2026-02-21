@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>สุขสันต์วันเกิดน้องปิ๊งๆ </title>
-  <!-- Author, Developer & Copyright -->
+  <title>สุขสันต์วันเกิดน้องปิ๊งๆ · พร้อมเพลง</title>
+  <!-- Author & Copyright -->
   <meta name="author" content="Sumett Ampornsak">
   <meta name="developer" content="Sumett Ampornsak">
 
   <!-- Favicon -->
-  <link rel="icon" href="https://i.ibb.co/FknSrWtw/Watariya-Logo-02.png" type="image/x-icon">
+  <link rel="icon" href="https://i.ibb.co/FqVv93JL/hbd-ping.png" type="image/x-icon">
 
-  <!-- Google Fonts & Icons -->
+  <!-- Google Fonts & Icons (Font Awesome) -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
   <style>
+    /* ======原有สไตล์ (ปรับปรุงเล็กน้อย) ====== */
     * {
       margin: 0;
       padding: 0;
@@ -25,7 +25,6 @@
     body {
       font-family: 'Kanit', sans-serif;
       background: #140b1c;
-      /* fallback */
       overflow-y: auto;
       overflow-x: hidden;
       color: white;
@@ -38,16 +37,11 @@
       width: 100%;
       height: 100%;
       display: block;
-      pointer-events: none;
+      pointer-events: none;  /* ให้คลิกทะลุถึงปุ่มด้านล่างได้ */
     }
 
-    #canvas-bg {
-      z-index: 0;
-    }
-
-    #canvas-confetti {
-      z-index: 10;
-    }
+    #canvas-bg { z-index: 0; }
+    #canvas-confetti { z-index: 10; }
 
     /* ลูกโป่ง CSS */
     .balloons {
@@ -65,18 +59,15 @@
       border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
       background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 200, 200, 0.9));
       box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.1);
-      /* ลดความเข้มเงา */
       transform-origin: bottom center;
       animation: float 6s infinite ease-in-out;
       filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.15));
-      /* ลดเบลอ */
     }
 
     .balloon::after {
       content: '';
       position: absolute;
       bottom: -25px;
-      /* สั้นลงนิด */
       left: 50%;
       width: 1.5px;
       height: 40px;
@@ -86,18 +77,9 @@
     }
 
     @keyframes float {
-      0% {
-        transform: translateY(0) rotate(0deg);
-      }
-
-      50% {
-        transform: translateY(-12px) rotate(1.2deg);
-      }
-
-      /* ลดระยะ */
-      100% {
-        transform: translateY(0) rotate(0deg);
-      }
+      0% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(1.2deg); }
+      100% { transform: translateY(0) rotate(0deg); }
     }
 
     /* เนื้อหาหลัก */
@@ -121,46 +103,25 @@
       border-radius: 70px 30px 70px 30px;
       padding: 45px 35px;
       box-shadow: 0 25px 60px rgba(255, 105, 180, 0.4),
-        0 0 0 2px rgba(255, 255, 255, 0.2) inset,
-        0 0 40px #ffb6c1;
+                  0 0 0 2px rgba(255, 255, 255, 0.2) inset,
+                  0 0 40px #ffb6c1;
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.4);
-      animation:
-        cardGlow 2.8s infinite alternate,
-        cardSway 7s infinite ease-in-out;
+      animation: cardGlow 2.8s infinite alternate, cardSway 7s infinite ease-in-out;
       transition: box-shadow 0.3s;
     }
 
     @keyframes cardGlow {
-      0% {
-        box-shadow: 0 25px 60px rgba(255, 105, 180, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.2) inset, 0 0 30px #ffa07a;
-      }
-
-      100% {
-        box-shadow: 0 40px 90px rgba(255, 20, 147, 0.7), 0 0 0 4px rgba(255, 255, 255, 0.5) inset, 0 0 80px #ff69b4;
-      }
+      0% { box-shadow: 0 25px 60px rgba(255, 105, 180, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.2) inset, 0 0 30px #ffa07a; }
+      100% { box-shadow: 0 40px 90px rgba(255, 20, 147, 0.7), 0 0 0 4px rgba(255, 255, 255, 0.5) inset, 0 0 80px #ff69b4; }
     }
 
     @keyframes cardSway {
-      0% {
-        transform: perspective(1200px) rotateY(0deg) rotateX(1deg);
-      }
-
-      25% {
-        transform: perspective(1200px) rotateY(4deg) rotateX(0deg);
-      }
-
-      50% {
-        transform: perspective(1200px) rotateY(0deg) rotateX(-1deg);
-      }
-
-      75% {
-        transform: perspective(1200px) rotateY(-4deg) rotateX(0deg);
-      }
-
-      100% {
-        transform: perspective(1200px) rotateY(0deg) rotateX(1deg);
-      }
+      0% { transform: perspective(1200px) rotateY(0deg) rotateX(1deg); }
+      25% { transform: perspective(1200px) rotateY(4deg) rotateX(0deg); }
+      50% { transform: perspective(1200px) rotateY(0deg) rotateX(-1deg); }
+      75% { transform: perspective(1200px) rotateY(-4deg) rotateX(0deg); }
+      100% { transform: perspective(1200px) rotateY(0deg) rotateX(1deg); }
     }
 
     .greeting {
@@ -168,7 +129,6 @@
       font-weight: 300;
       letter-spacing: 5px;
       text-shadow: 0 0 15px #ffb6c1, 0 0 30px #ff99cc;
-      /* ลดเบลอ */
       margin-bottom: 5px;
       color: #fff9e6;
     }
@@ -180,20 +140,14 @@
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       text-shadow: 0 0 20px #ff1493, 0 0 45px #ff69b4;
-      /* ลดเบลอ */
       margin: -10px 0 10px;
       line-height: 1.2;
       animation: namePulse 2.2s infinite alternate;
     }
 
     @keyframes namePulse {
-      0% {
-        text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4;
-      }
-
-      100% {
-        text-shadow: 0 0 35px #ffb6c1, 0 0 60px #ff3399;
-      }
+      0% { text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4; }
+      100% { text-shadow: 0 0 35px #ffb6c1, 0 0 60px #ff3399; }
     }
 
     .age {
@@ -256,29 +210,14 @@
       vertical-align: middle;
       animation: heartbeat 1.3s infinite;
       filter: drop-shadow(0 0 5px hotpink);
-      /* ลดเบลอ */
     }
 
     @keyframes heartbeat {
-      0% {
-        transform: scale(1);
-      }
-
-      20% {
-        transform: scale(1.2);
-      }
-
-      30% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.1);
-      }
-
-      70% {
-        transform: scale(1);
-      }
+      0% { transform: scale(1); }
+      20% { transform: scale(1.2); }
+      30% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      70% { transform: scale(1); }
     }
 
     .heart-big {
@@ -289,60 +228,12 @@
     }
 
     @keyframes floatHeart {
-      0% {
-        transform: translateY(0) scale(1);
-      }
-
-      50% {
-        transform: translateY(-10px) scale(1.05);
-      }
-
-      100% {
-        transform: translateY(0) scale(1);
-      }
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-10px) scale(1.05); }
+      100% { transform: translateY(0) scale(1); }
     }
 
-    @media (max-width: 550px) {
-      .card {
-        padding: 30px 18px;
-        border-radius: 50px 20px 50px 20px;
-      }
-
-      .greeting {
-        font-size: 2.2rem;
-      }
-
-      .name {
-        font-size: 4.5rem;
-      }
-
-      .age {
-        font-size: 1.9rem;
-        padding: 8px 25px;
-      }
-
-      .message {
-        font-size: 1.4rem;
-      }
-
-      .signature {
-        font-size: 1.8rem;
-      }
-
-      .signature::before,
-      .signature::after {
-        font-size: 1.8rem;
-        margin: 0 6px;
-      }
-
-      .balloon {
-        transform: scale(0.6);
-      }
-
-      /* เล็กลงอีก */
-    }
-
-    /* ลด sparkling ลงนิด (เบากว่า) */
+    /* sparkle การ์ด */
     .card::after {
       content: "✨";
       position: absolute;
@@ -354,7 +245,6 @@
       filter: drop-shadow(0 0 4px gold);
       pointer-events: none;
     }
-
     .card::before {
       content: "✨";
       position: absolute;
@@ -366,26 +256,65 @@
       filter: drop-shadow(0 0 4px gold);
       pointer-events: none;
     }
-
     @keyframes sparkle {
-      0% {
-        opacity: 0.2;
-        transform: scale(0.8) rotate(0deg);
-      }
+      0% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+      50% { opacity: 0.7; transform: scale(1.1) rotate(10deg); }
+      100% { opacity: 0.2; transform: scale(0.8) rotate(0deg); }
+    }
 
-      50% {
-        opacity: 0.7;
-        transform: scale(1.1) rotate(10deg);
+    /* ===== ปุ่มควบคุมเพลงใหม่ (สวยงาม ไม่เกะกะ) ===== */
+    .music-control {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 100;           /* เหนือ canvas และลูกโป่ง */
+      background: rgba(255, 240, 245, 0.2);
+      backdrop-filter: blur(12px) saturate(180%);
+      -webkit-backdrop-filter: blur(12px) saturate(180%);
+      border-radius: 60px;
+      padding: 6px 8px;
+      box-shadow: 0 10px 25px rgba(255, 105, 180, 0.5), 0 0 0 1px rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.4);
+      transition: 0.2s;
+    }
+    .music-control button {
+      background: transparent;
+      border: none;
+      color: white;
+      font-size: 1.4rem;
+      padding: 10px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Kanit', sans-serif;
+      font-weight: 300;
+      text-shadow: 0 0 10px #ff69b4;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+    .music-control button i {
+      font-size: 2rem;
+      filter: drop-shadow(0 0 5px hotpink);
+    }
+    /* ขนาดเล็กลงบนมือถือ */
+    @media (max-width: 550px) {
+      .music-control {
+        bottom: 15px;
+        right: 15px;
+        padding: 4px 6px;
       }
-
-      100% {
-        opacity: 0.2;
-        transform: scale(0.8) rotate(0deg);
+      .music-control button {
+        font-size: 1.2rem;
+        padding: 6px 12px;
+        gap: 6px;
+      }
+      .music-control button i {
+        font-size: 1.6rem;
       }
     }
   </style>
 </head>
-
 <body>
   <canvas id="canvas-bg"></canvas>
   <canvas id="canvas-confetti"></canvas>
@@ -408,30 +337,31 @@
     </div>
   </div>
 
+  <!-- ===== ปุ่มควบคุมเพลง (อยู่มุมล่างขวา) ===== -->
+  <div class="music-control" id="musicControl">
+    <button id="musicToggleBtn"><i class="fas fa-play"></i> เปิดเพลง</button>
+  </div>
+
   <script>
-    (function () {
-      // ตรวจสอบหน้าจอเล็ก (มือถือ) เพื่อลดจำนวนอนุภาคและลูกโป่ง
+    (function() {
+      // === ส่วนเดิม: ลูกโป่ง + อนุภาค + confetti (ปรับเล็กน้อยให้ทำงานร่วมกับปุ่มเพลงได้) ===
       const isMobile = window.innerWidth < 600;
 
-      // ---------- สร้างลูกโป่ง CSS แบบสุ่ม (ลดจำนวน) ----------
+      // สร้างลูกโป่ง CSS
       function createBalloons() {
         const container = document.querySelector('.balloons');
         if (!container) return;
         container.innerHTML = '';
-        const colors = [
-          '#FFB6C1', '#FFA07A', '#FFDAB9', '#E6E6FA',
-          '#FFC0CB', '#87CEFA', '#D8BFD8', '#F0E68C'
-        ];
-        // มือถือ 5 ลูก, ปกติ 8 ลูก
+        const colors = ['#FFB6C1', '#FFA07A', '#FFDAB9', '#E6E6FA', '#FFC0CB', '#87CEFA', '#D8BFD8', '#F0E68C'];
         const balloonCount = isMobile ? 5 : 8;
         for (let i = 0; i < balloonCount; i++) {
           const balloon = document.createElement('div');
           balloon.className = 'balloon';
-          const size = (isMobile ? 50 : 70) + Math.random() * (isMobile ? 40 : 60); // เล็กลง
+          const size = (isMobile ? 50 : 70) + Math.random() * (isMobile ? 40 : 60);
           const left = Math.random() * 90;
           const bottom = 5 + Math.random() * 35;
           const delay = Math.random() * 5;
-          const duration = 5 + Math.random() * 5; // เร็วขึ้นนิด
+          const duration = 5 + Math.random() * 5;
           const color = colors[Math.floor(Math.random() * colors.length)];
 
           balloon.style.width = size + 'px';
@@ -444,23 +374,23 @@
         }
       }
 
-      // ---------- ระบบอนุภาคพื้นหลัง (ลดจำนวนและไม่ใช้เงา) ----------
+      // ระบบอนุภาคพื้นหลัง
       const canvasBg = document.getElementById('canvas-bg');
       const ctxBg = canvasBg.getContext('2d');
       let width, height;
       let particles = [];
 
       function initParticles() {
-        const count = isMobile ? 15 : 25; // จากเดิม 45 ลดเยอะ
+        const count = isMobile ? 15 : 25;
         particles = [];
         for (let i = 0; i < count; i++) {
           particles.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: Math.random() * 6 + 2, // เล็กลง
+            r: Math.random() * 6 + 2,
             vx: (Math.random() - 0.5) * 0.2,
             vy: (Math.random() - 0.5) * 0.15,
-            color: `hsl(${Math.random() * 40 + 300}, 70%, 65%)`, // ลดความสว่าง
+            color: `hsl(${Math.random() * 40 + 300}, 70%, 65%)`,
           });
         }
       }
@@ -482,24 +412,23 @@
           ctxBg.beginPath();
           ctxBg.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctxBg.fillStyle = p.color;
-          // งดใช้ shadowBlur (ลดภาระ)
           ctxBg.fill();
         }
       }
 
-      // ---------- ระบบคอนเฟตติ (ลดจำนวน, ปรับความเร็ว) ----------
+      // ระบบคอนเฟตติ
       const canvasConfetti = document.getElementById('canvas-confetti');
       const ctxConfetti = canvasConfetti.getContext('2d');
       let confettiList = [];
 
       function initConfetti() {
-        const count = isMobile ? 40 : 70; // จากเดิม 140
+        const count = isMobile ? 40 : 70;
         confettiList = [];
         for (let i = 0; i < count; i++) {
           confettiList.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: Math.random() * 5 + 2, // เล็กลง
+            r: Math.random() * 5 + 2,
             vx: (Math.random() - 0.5) * 1.2,
             vy: Math.random() * 1.5 + 0.8,
             color: `hsl(${Math.random() * 360}, 75%, 60%)`,
@@ -512,7 +441,7 @@
         for (let c of confettiList) {
           c.x += c.vx;
           c.y += c.vy;
-          c.vy += 0.03; // gravity ลดลงนิด
+          c.vy += 0.03;
 
           if (c.y > height + 40) {
             c.y = -20;
@@ -531,9 +460,8 @@
         for (let c of confettiList) {
           ctxConfetti.save();
           ctxConfetti.translate(c.x, c.y);
-          // ใช้ shadow แบบบางเบาเฉพาะ confetti
           ctxConfetti.shadowColor = 'rgba(255,255,255,0.5)';
-          ctxConfetti.shadowBlur = 6; // ลดจาก 12
+          ctxConfetti.shadowBlur = 6;
           if (c.shape === 'circle') {
             ctxConfetti.beginPath();
             ctxConfetti.arc(0, 0, c.r, 0, Math.PI * 2);
@@ -548,7 +476,7 @@
         ctxConfetti.shadowBlur = 0;
       }
 
-      // ---------- resize + เริ่มต้น ----------
+      // resize + เริ่มต้น
       function resizeAndInit() {
         width = window.innerWidth;
         height = window.innerHeight;
@@ -560,11 +488,9 @@
 
         initParticles();
         initConfetti();
-        // สร้างลูกโป่งใหม่ตามขนาดจอ (อาจเปลี่ยน isMobile)
-        createBalloons();
+        createBalloons();   // สร้างลูกโป่งใหม่ตามขนาดจอ
       }
 
-      // ---------- animation loop ----------
       function animate() {
         if (!width || !height) return;
         updateParticles();
@@ -574,27 +500,25 @@
         requestAnimationFrame(animate);
       }
 
-      // เริ่มต้น
       resizeAndInit();
       animate();
 
-      // resize พร้อม throttle ป้องกันการเรียกซ้ำถี่เกิน
       let resizeTimer;
       window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
-          // อัปเดต isMobile อีกครั้ง
-          isMobile = window.innerWidth < 600; // ใช้ตัวแปร global ใหม่ แต่ในที่นี้เราใช้ let ข้างนอก? ต้องปรับ
-          // จริงๆ ควรกำหนด isMobile ใหม่ แต่ใน scope นี้เราสามารถ reassign ได้โดยเปลี่ยนเป็น var หรือให้เป็น global
-          // แต่为了方便，我们重新计算并 rebuild
-          createBalloons(); // ปรับลูกโป่งตามขนาด
-          resizeAndInit();  // ปรับ canvas
+          // อัปเดต isMobile โดยอิงจาก innerWidth ปัจจุบัน (ใช้ค่าปัจจุบัน)
+          const newIsMobile = window.innerWidth < 600;
+          // สร้างลูกโป่งใหม่
+          createBalloons(); 
+          // ปรับ canvas ใหม่
+          resizeAndInit();
         }, 150);
       });
 
-      // คลิกเพื่อเพิ่มคอนเฟตติ (ลดจำนวนที่เพิ่ม)
-      document.querySelector('.content').addEventListener('click', function (e) {
-        for (let i = 0; i < 8; i++) { // จาก 14 เหลือ 8
+      // คลิกที่การ์ดเพื่อเพิ่มคอนเฟตติ (เหมือนเดิม)
+      document.querySelector('.content').addEventListener('click', function(e) {
+        for (let i = 0; i < 8; i++) {
           confettiList.push({
             x: e.clientX,
             y: e.clientY,
@@ -607,9 +531,9 @@
         }
       });
 
-      document.querySelector('.content').addEventListener('touchstart', function (e) {
+      document.querySelector('.content').addEventListener('touchstart', function(e) {
         e.preventDefault();
-        for (let i = 0; i < 6; i++) { // จาก 12 เหลือ 6
+        for (let i = 0; i < 6; i++) {
           confettiList.push({
             x: e.touches[0].clientX,
             y: e.touches[0].clientY,
@@ -621,8 +545,64 @@
           });
         }
       }, { passive: false });
+    })(); // จบส่วนเดิม
+
+    // ========== ส่วนควบคุมเพลง (เพิ่มเติม) ==========
+    (function() {
+      // เลือกไฟล์เพลง Happy Birthday ฟรีจาก Pixabay (ไม่มีลิขสิทธิ์)
+      const audio = new Audio('song/happy-birthday-368842.mp3');
+      audio.loop = true;           // เล่นซ้ำ
+      audio.volume = 0.5;          // ความดัง 50% ไม่ดังเกินไป
+      audio.preload = 'auto';
+
+      const toggleBtn = document.getElementById('musicToggleBtn');
+      let isPlaying = false;
+
+      // อัปเดตข้อความและไอคอนปุ่มตามสถานะ
+      function updateButton() {
+        if (isPlaying) {
+          toggleBtn.innerHTML = '<i class="fas fa-pause"></i> หยุดเพลง';
+        } else {
+          toggleBtn.innerHTML = '<i class="fas fa-play"></i> เปิดเพลง';
+        }
+      }
+
+      // พยายามเล่นอัตโนมัติทันทีที่โหลด (ถ้าเบราว์เซอร์อนุญาต)
+      audio.play()
+        .then(() => {
+          isPlaying = true;
+          updateButton();
+        })
+        .catch(err => {
+          // ส่วนใหญ่จะโดน block เพราะต้องให้ user คลิกก่อน
+          console.log('Autoplay blocked ต้องการให้กดปุ่มเล่นก่อน:', err);
+          isPlaying = false;
+          updateButton();
+        });
+
+      // กดปุ่มเพื่อเล่น/หยุด
+      toggleBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          audio.pause();
+          isPlaying = false;
+          updateButton();
+        } else {
+          audio.play()
+            .then(() => {
+              isPlaying = true;
+              updateButton();
+            })
+            .catch(err => {
+              alert('⚠️ ไม่สามารถเล่นเพลงได้ กรุณาแตะอีกครั้งหรือตรวจสอบการเชื่อมต่อ');
+            });
+        }
+      });
+
+      // เผื่อ user เปลี่ยนหน้าเว็บหรือรีโหลด ให้หยุดเพลงเล็กน้อย (optional)
+      window.addEventListener('beforeunload', function() {
+        audio.pause();
+      });
     })();
   </script>
 </body>
-
 </html>
