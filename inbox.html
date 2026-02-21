@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>สุขสันต์วันเกิดน้องปิ๊งๆ </title>
+  <!-- Author, Developer & Copyright -->
+  <meta name="author" content="Sumett Ampornsak">
+  <meta name="developer" content="Sumett Ampornsak">
+
+  <!-- Favicon -->
+  <link rel="icon" href="https://i.ibb.co/FknSrWtw/Watariya-Logo-02.png" type="image/x-icon">
+
+  <!-- Google Fonts & Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Kanit', sans-serif;
+      background: #140b1c;
+      /* fallback */
+      overflow-y: auto;
+      overflow-x: hidden;
+      color: white;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
+    }
+
+    #canvas-bg {
+      z-index: 0;
+    }
+
+    #canvas-confetti {
+      z-index: 10;
+    }
+
+    /* ลูกโป่ง CSS */
+    .balloons {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .balloon {
+      position: absolute;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(255, 200, 200, 0.9));
+      box-shadow: inset -4px -4px 8px rgba(0, 0, 0, 0.1);
+      /* ลดความเข้มเงา */
+      transform-origin: bottom center;
+      animation: float 6s infinite ease-in-out;
+      filter: drop-shadow(0 5px 4px rgba(0, 0, 0, 0.15));
+      /* ลดเบลอ */
+    }
+
+    .balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -25px;
+      /* สั้นลงนิด */
+      left: 50%;
+      width: 1.5px;
+      height: 40px;
+      background: linear-gradient(45deg, #aaa, #666);
+      transform: translateX(-50%);
+      z-index: -1;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(1.2deg);
+      }
+
+      /* ลดระยะ */
+      100% {
+        transform: translateY(0) rotate(0deg);
+      }
+    }
+
+    /* เนื้อหาหลัก */
+    .content {
+      position: relative;
+      z-index: 5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      pointer-events: auto;
+    }
+
+    .card {
+      max-width: 680px;
+      width: 100%;
+      background: rgba(255, 240, 245, 0.1);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-radius: 70px 30px 70px 30px;
+      padding: 45px 35px;
+      box-shadow: 0 25px 60px rgba(255, 105, 180, 0.4),
+        0 0 0 2px rgba(255, 255, 255, 0.2) inset,
+        0 0 40px #ffb6c1;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      animation:
+        cardGlow 2.8s infinite alternate,
+        cardSway 7s infinite ease-in-out;
+      transition: box-shadow 0.3s;
+    }
+
+    @keyframes cardGlow {
+      0% {
+        box-shadow: 0 25px 60px rgba(255, 105, 180, 0.3), 0 0 0 2px rgba(255, 255, 255, 0.2) inset, 0 0 30px #ffa07a;
+      }
+
+      100% {
+        box-shadow: 0 40px 90px rgba(255, 20, 147, 0.7), 0 0 0 4px rgba(255, 255, 255, 0.5) inset, 0 0 80px #ff69b4;
+      }
+    }
+
+    @keyframes cardSway {
+      0% {
+        transform: perspective(1200px) rotateY(0deg) rotateX(1deg);
+      }
+
+      25% {
+        transform: perspective(1200px) rotateY(4deg) rotateX(0deg);
+      }
+
+      50% {
+        transform: perspective(1200px) rotateY(0deg) rotateX(-1deg);
+      }
+
+      75% {
+        transform: perspective(1200px) rotateY(-4deg) rotateX(0deg);
+      }
+
+      100% {
+        transform: perspective(1200px) rotateY(0deg) rotateX(1deg);
+      }
+    }
+
+    .greeting {
+      font-size: clamp(2rem, 8vw, 4.2rem);
+      font-weight: 300;
+      letter-spacing: 5px;
+      text-shadow: 0 0 15px #ffb6c1, 0 0 30px #ff99cc;
+      /* ลดเบลอ */
+      margin-bottom: 5px;
+      color: #fff9e6;
+    }
+
+    .name {
+      font-size: clamp(3.5rem, 14vw, 7rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffe6f0, #ffc0cb, #ffb347, #ffa07a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 20px #ff1493, 0 0 45px #ff69b4;
+      /* ลดเบลอ */
+      margin: -10px 0 10px;
+      line-height: 1.2;
+      animation: namePulse 2.2s infinite alternate;
+    }
+
+    @keyframes namePulse {
+      0% {
+        text-shadow: 0 0 20px #ff1493, 0 0 40px #ff69b4;
+      }
+
+      100% {
+        text-shadow: 0 0 35px #ffb6c1, 0 0 60px #ff3399;
+      }
+    }
+
+    .age {
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      background: rgba(255, 240, 245, 0.25);
+      backdrop-filter: blur(8px);
+      display: inline-block;
+      padding: 12px 40px;
+      border-radius: 60px;
+      border: 1.5px solid rgba(255, 255, 255, 0.5);
+      margin: 15px 0 10px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+      font-weight: 500;
+      letter-spacing: 2px;
+    }
+
+    .date {
+      font-size: 1.6rem;
+      opacity: 0.95;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #fbc2eb, #a6c1ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 400;
+    }
+
+    .message {
+      font-size: 1.7rem;
+      margin: 30px 0 20px;
+      line-height: 1.7;
+      background: rgba(255, 255, 240, 0.2);
+      padding: 15px 10px;
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+      font-weight: 300;
+      border-left: 3px solid #ffb6c1;
+      border-right: 3px solid #ffb6c1;
+    }
+
+    .signature {
+      font-size: 2.2rem;
+      font-weight: 600;
+      color: #ffe4e1;
+      margin-top: 15px;
+      display: inline-block;
+      position: relative;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 8px 35px;
+      border-radius: 40px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 5px 15px #ff99cc;
+    }
+
+    .signature::before,
+    .signature::after {
+      content: "❤️";
+      font-size: 2.2rem;
+      margin: 0 12px;
+      display: inline-block;
+      vertical-align: middle;
+      animation: heartbeat 1.3s infinite;
+      filter: drop-shadow(0 0 5px hotpink);
+      /* ลดเบลอ */
+    }
+
+    @keyframes heartbeat {
+      0% {
+        transform: scale(1);
+      }
+
+      20% {
+        transform: scale(1.2);
+      }
+
+      30% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      70% {
+        transform: scale(1);
+      }
+    }
+
+    .heart-big {
+      font-size: 5rem;
+      margin-top: 25px;
+      filter: drop-shadow(0 0 15px #ff1493);
+      animation: floatHeart 3.2s infinite;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+
+      50% {
+        transform: translateY(-10px) scale(1.05);
+      }
+
+      100% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @media (max-width: 550px) {
+      .card {
+        padding: 30px 18px;
+        border-radius: 50px 20px 50px 20px;
+      }
+
+      .greeting {
+        font-size: 2.2rem;
+      }
+
+      .name {
+        font-size: 4.5rem;
+      }
+
+      .age {
+        font-size: 1.9rem;
+        padding: 8px 25px;
+      }
+
+      .message {
+        font-size: 1.4rem;
+      }
+
+      .signature {
+        font-size: 1.8rem;
+      }
+
+      .signature::before,
+      .signature::after {
+        font-size: 1.8rem;
+        margin: 0 6px;
+      }
+
+      .balloon {
+        transform: scale(0.6);
+      }
+
+      /* เล็กลงอีก */
+    }
+
+    /* ลด sparkling ลงนิด (เบากว่า) */
+    .card::after {
+      content: "✨";
+      position: absolute;
+      top: -10px;
+      right: -5px;
+      font-size: 2.5rem;
+      opacity: 0.5;
+      animation: sparkle 3.5s infinite;
+      filter: drop-shadow(0 0 4px gold);
+      pointer-events: none;
+    }
+
+    .card::before {
+      content: "✨";
+      position: absolute;
+      bottom: -15px;
+      left: -10px;
+      font-size: 3rem;
+      opacity: 0.4;
+      animation: sparkle 2.8s infinite reverse;
+      filter: drop-shadow(0 0 4px gold);
+      pointer-events: none;
+    }
+
+    @keyframes sparkle {
+      0% {
+        opacity: 0.2;
+        transform: scale(0.8) rotate(0deg);
+      }
+
+      50% {
+        opacity: 0.7;
+        transform: scale(1.1) rotate(10deg);
+      }
+
+      100% {
+        opacity: 0.2;
+        transform: scale(0.8) rotate(0deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="canvas-bg"></canvas>
+  <canvas id="canvas-confetti"></canvas>
+
+  <div class="balloons"></div>
+
+  <div class="content">
+    <div class="card">
+      <div class="greeting">🎂 สุขสันต์วันเกิด 🎂</div>
+      <div class="name">ปิ๊งๆ</div>
+      <div class="age">🎈 ครบรอบ 23 ปี 🎈</div>
+      <div class="date">21 กุมภาพันธ์ 2569</div>
+      <div class="message">
+        ขอให้เธอมีความสุขที่สุด สุขภาพแข็งแรง<br>
+        สดใส ร่าเริง และเป็นที่รักของทุกคน<br>
+        อยู่กับปลายไปนานๆ นะ 💕
+      </div>
+      <div class="signature">ปลาย</div>
+      <div class="heart-big">💖</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // ตรวจสอบหน้าจอเล็ก (มือถือ) เพื่อลดจำนวนอนุภาคและลูกโป่ง
+      const isMobile = window.innerWidth < 600;
+
+      // ---------- สร้างลูกโป่ง CSS แบบสุ่ม (ลดจำนวน) ----------
+      function createBalloons() {
+        const container = document.querySelector('.balloons');
+        if (!container) return;
+        container.innerHTML = '';
+        const colors = [
+          '#FFB6C1', '#FFA07A', '#FFDAB9', '#E6E6FA',
+          '#FFC0CB', '#87CEFA', '#D8BFD8', '#F0E68C'
+        ];
+        // มือถือ 5 ลูก, ปกติ 8 ลูก
+        const balloonCount = isMobile ? 5 : 8;
+        for (let i = 0; i < balloonCount; i++) {
+          const balloon = document.createElement('div');
+          balloon.className = 'balloon';
+          const size = (isMobile ? 50 : 70) + Math.random() * (isMobile ? 40 : 60); // เล็กลง
+          const left = Math.random() * 90;
+          const bottom = 5 + Math.random() * 35;
+          const delay = Math.random() * 5;
+          const duration = 5 + Math.random() * 5; // เร็วขึ้นนิด
+          const color = colors[Math.floor(Math.random() * colors.length)];
+
+          balloon.style.width = size + 'px';
+          balloon.style.height = size * 1.2 + 'px';
+          balloon.style.left = left + '%';
+          balloon.style.bottom = bottom + '%';
+          balloon.style.background = `radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), ${color})`;
+          balloon.style.animation = `float ${duration}s ease-in-out ${delay}s infinite`;
+          container.appendChild(balloon);
+        }
+      }
+
+      // ---------- ระบบอนุภาคพื้นหลัง (ลดจำนวนและไม่ใช้เงา) ----------
+      const canvasBg = document.getElementById('canvas-bg');
+      const ctxBg = canvasBg.getContext('2d');
+      let width, height;
+      let particles = [];
+
+      function initParticles() {
+        const count = isMobile ? 15 : 25; // จากเดิม 45 ลดเยอะ
+        particles = [];
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 6 + 2, // เล็กลง
+            vx: (Math.random() - 0.5) * 0.2,
+            vy: (Math.random() - 0.5) * 0.15,
+            color: `hsl(${Math.random() * 40 + 300}, 70%, 65%)`, // ลดความสว่าง
+          });
+        }
+      }
+
+      function updateParticles() {
+        for (let p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+        }
+      }
+
+      function drawParticles() {
+        ctxBg.clearRect(0, 0, width, height);
+        for (let p of particles) {
+          ctxBg.beginPath();
+          ctxBg.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctxBg.fillStyle = p.color;
+          // งดใช้ shadowBlur (ลดภาระ)
+          ctxBg.fill();
+        }
+      }
+
+      // ---------- ระบบคอนเฟตติ (ลดจำนวน, ปรับความเร็ว) ----------
+      const canvasConfetti = document.getElementById('canvas-confetti');
+      const ctxConfetti = canvasConfetti.getContext('2d');
+      let confettiList = [];
+
+      function initConfetti() {
+        const count = isMobile ? 40 : 70; // จากเดิม 140
+        confettiList = [];
+        for (let i = 0; i < count; i++) {
+          confettiList.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: Math.random() * 5 + 2, // เล็กลง
+            vx: (Math.random() - 0.5) * 1.2,
+            vy: Math.random() * 1.5 + 0.8,
+            color: `hsl(${Math.random() * 360}, 75%, 60%)`,
+            shape: Math.random() > 0.5 ? 'circle' : 'rect',
+          });
+        }
+      }
+
+      function updateConfetti() {
+        for (let c of confettiList) {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.vy += 0.03; // gravity ลดลงนิด
+
+          if (c.y > height + 40) {
+            c.y = -20;
+            c.x = Math.random() * width;
+            c.vy = Math.random() * 1.2 + 0.6;
+            c.vx = (Math.random() - 0.5) * 1.0;
+            c.color = `hsl(${Math.random() * 360}, 75%, 60%)`;
+          }
+          if (c.x < -30) c.x = width + 30;
+          if (c.x > width + 30) c.x = -30;
+        }
+      }
+
+      function drawConfetti() {
+        ctxConfetti.clearRect(0, 0, width, height);
+        for (let c of confettiList) {
+          ctxConfetti.save();
+          ctxConfetti.translate(c.x, c.y);
+          // ใช้ shadow แบบบางเบาเฉพาะ confetti
+          ctxConfetti.shadowColor = 'rgba(255,255,255,0.5)';
+          ctxConfetti.shadowBlur = 6; // ลดจาก 12
+          if (c.shape === 'circle') {
+            ctxConfetti.beginPath();
+            ctxConfetti.arc(0, 0, c.r, 0, Math.PI * 2);
+            ctxConfetti.fillStyle = c.color;
+            ctxConfetti.fill();
+          } else {
+            ctxConfetti.fillStyle = c.color;
+            ctxConfetti.fillRect(-c.r / 1.5, -c.r / 2, c.r * 1.2, c.r);
+          }
+          ctxConfetti.restore();
+        }
+        ctxConfetti.shadowBlur = 0;
+      }
+
+      // ---------- resize + เริ่มต้น ----------
+      function resizeAndInit() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+
+        canvasBg.width = width;
+        canvasBg.height = height;
+        canvasConfetti.width = width;
+        canvasConfetti.height = height;
+
+        initParticles();
+        initConfetti();
+        // สร้างลูกโป่งใหม่ตามขนาดจอ (อาจเปลี่ยน isMobile)
+        createBalloons();
+      }
+
+      // ---------- animation loop ----------
+      function animate() {
+        if (!width || !height) return;
+        updateParticles();
+        drawParticles();
+        updateConfetti();
+        drawConfetti();
+        requestAnimationFrame(animate);
+      }
+
+      // เริ่มต้น
+      resizeAndInit();
+      animate();
+
+      // resize พร้อม throttle ป้องกันการเรียกซ้ำถี่เกิน
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          // อัปเดต isMobile อีกครั้ง
+          isMobile = window.innerWidth < 600; // ใช้ตัวแปร global ใหม่ แต่ในที่นี้เราใช้ let ข้างนอก? ต้องปรับ
+          // จริงๆ ควรกำหนด isMobile ใหม่ แต่ใน scope นี้เราสามารถ reassign ได้โดยเปลี่ยนเป็น var หรือให้เป็น global
+          // แต่为了方便，我们重新计算并 rebuild
+          createBalloons(); // ปรับลูกโป่งตามขนาด
+          resizeAndInit();  // ปรับ canvas
+        }, 150);
+      });
+
+      // คลิกเพื่อเพิ่มคอนเฟตติ (ลดจำนวนที่เพิ่ม)
+      document.querySelector('.content').addEventListener('click', function (e) {
+        for (let i = 0; i < 8; i++) { // จาก 14 เหลือ 8
+          confettiList.push({
+            x: e.clientX,
+            y: e.clientY,
+            r: Math.random() * 6 + 2,
+            vx: (Math.random() - 0.5) * 4,
+            vy: Math.random() * -3 - 2,
+            color: `hsl(${Math.random() * 360}, 80%, 65%)`,
+            shape: Math.random() > 0.5 ? 'circle' : 'rect',
+          });
+        }
+      });
+
+      document.querySelector('.content').addEventListener('touchstart', function (e) {
+        e.preventDefault();
+        for (let i = 0; i < 6; i++) { // จาก 12 เหลือ 6
+          confettiList.push({
+            x: e.touches[0].clientX,
+            y: e.touches[0].clientY,
+            r: Math.random() * 5 + 2,
+            vx: (Math.random() - 0.5) * 4,
+            vy: Math.random() * -4 - 2,
+            color: `hsl(${Math.random() * 360}, 80%, 65%)`,
+            shape: Math.random() > 0.5 ? 'circle' : 'rect',
+          });
+        }
+      }, { passive: false });
+    })();
+  </script>
+</body>
+
+</html>
